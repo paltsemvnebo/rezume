@@ -182,15 +182,56 @@
       background: var(--accent-soft);
     }
 
+    .actions-top {
+      margin-bottom: 10px;
+    }
+
     .actions {
       display: grid;
-      grid-template-columns: 1.5fr 1fr 1fr;
+      grid-template-columns: 1fr 1fr 1fr;
       gap: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     @media (max-width: 640px) {
       .actions { grid-template-columns: 1fr; }
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    .app-launch-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 9px 12px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      margin-bottom: 12px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .app-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 12px;
+      text-decoration: none;
+    }
+    .app-pill:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
     }
 
     .btn {
@@ -414,10 +455,21 @@
       </div>
     </div>
 
+    <div class="actions-top">
+      <button id="copyBtn" class="btn btn-primary btn-full" type="button">Скопировать полный промпт + JSON (16 тестов)</button>
+    </div>
+
     <div class="actions">
-      <button id="copyBtn" class="btn btn-primary" type="button">Скопировать полный промпт + JSON</button>
-      <a id="gptLink" class="btn" href="https://chatgpt.com/" target="_blank" rel="noopener">Открыть в ChatGPT ↗</a>
-      <a id="claudeLink" class="btn" href="https://claude.ai/new" target="_blank" rel="noopener">Открыть в Claude ↗</a>
+      <a id="gptLink" class="btn ai-web-link" href="https://chatgpt.com/" target="_blank" rel="noopener">Открыть в ChatGPT ↗</a>
+      <a id="claudeLink" class="btn ai-web-link" href="https://claude.ai/new" target="_blank" rel="noopener">Открыть в Claude ↗</a>
+      <a id="geminiLink" class="btn ai-web-link" href="https://gemini.google.com/app" target="_blank" rel="noopener">Открыть в Gemini ↗</a>
+    </div>
+
+    <div class="app-launch-bar">
+      <span>Открыть прямо в приложении (iOS / Android):</span>
+      <a class="app-pill ai-app-link" href="chatgpt://">ChatGPT App</a>
+      <a class="app-pill ai-app-link" href="claude://">Claude App</a>
+      <a class="app-pill ai-app-link" href="googlegemini://">Gemini App</a>
     </div>
 
     <div id="pasteBanner" class="paste-banner">
@@ -736,10 +788,16 @@
     const codeBlock = document.getElementById("codeBlock");
     const charCount = document.getElementById("charCount");
     const copyBtn = document.getElementById("copyBtn");
-    const gptLink = document.getElementById("gptLink");
-    const claudeLink = document.getElementById("claudeLink");
     const pasteBanner = document.getElementById("pasteBanner");
     const toast = document.getElementById("toast");
+    const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+
+    if (isMobile) {
+      document.querySelectorAll(".ai-web-link").forEach((el) => {
+        el.removeAttribute("target");
+        el.removeAttribute("rel");
+      });
+    }
 
     function buildPrompt() {
       const userText = customQuery.value.trim();
@@ -754,13 +812,20 @@
     }
 
     function fallbackCopy(text) {
+      const scrollX = window.scrollX;
+      const scrollY = window.scrollY;
       const ta = document.createElement("textarea");
       ta.value = text;
       ta.setAttribute("readonly", "");
       ta.style.position = "fixed";
-      ta.style.top = "-9999px";
-      ta.style.left = "-9999px";
+      ta.style.top = "0";
+      ta.style.left = "0";
+      ta.style.width = "1px";
+      ta.style.height = "1px";
+      ta.style.opacity = "0";
+      ta.style.fontSize = "16px";
       document.body.appendChild(ta);
+      ta.focus({ preventScroll: true });
       ta.select();
       ta.setSelectionRange(0, text.length);
       let ok = false;
@@ -770,29 +835,26 @@
         ok = false;
       }
       document.body.removeChild(ta);
+      window.scrollTo(scrollX, scrollY);
       return ok;
     }
 
-    async function copyFull(showBanner) {
+    function copyFull(showBanner) {
       const text = buildPrompt();
       let copied = fallbackCopy(text);
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        try {
-          await navigator.clipboard.writeText(text);
-          copied = true;
-        } catch {
-          // keep fallback result
-        }
+        navigator.clipboard.writeText(text).catch(() => {});
+        copied = true;
       }
       if (copied) {
-        showToast("Полный промпт + JSON скопированы — нажмите Ctrl+V в чате ИИ");
+        showToast("Полный промпт + JSON скопированы — нажмите Вставить (Ctrl+V)");
         if (showBanner) {
           pasteBanner.classList.add("show");
         }
         copyBtn.textContent = "Скопировано ✓";
         copyBtn.classList.add("btn-done");
         setTimeout(() => {
-          copyBtn.textContent = "Скопировать полный промпт + JSON";
+          copyBtn.textContent = "Скопировать полный промпт + JSON (16 тестов)";
           copyBtn.classList.remove("btn-done");
         }, 2400);
       } else {
@@ -813,7 +875,7 @@
 
     copyBtn.addEventListener("click", () => copyFull(false));
 
-    [gptLink, claudeLink].forEach((link) => {
+    document.querySelectorAll(".ai-web-link, .ai-app-link").forEach((link) => {
       link.addEventListener("click", () => {
         copyFull(true);
       });
