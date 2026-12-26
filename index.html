@@ -3,24 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Дмитрий Лязгин — полный AI-Twin профиль для нейросетей</title>
-  <meta name="description" content="Полный психометрический и рабочий JSON-профиль Дмитрия Лязгина (16 тестов, опыт, AI-проекты) для загрузки в ChatGPT, Claude или Gemini." />
+  <title>Дмитрий Лязгин — Портфолио проектов и кейсов</title>
+  <meta name="description" content="Дмитрий Лязгин: операционное управление, проджект-менеджмент и прикладные AI-системы. Кейсы, проекты, контакты." />
   <style>
     :root {
       --bg: #faf9f6;
       --surface: #ffffff;
       --ink: #111318;
-      --muted: #555b66;
-      --subtle: #88909c;
+      --muted: #4b5563;
+      --subtle: #6b7280;
       --line: #e4e4e7;
       --accent: #1d4ed8;
       --accent-soft: #eff6ff;
       --accent-border: #bfdbfe;
-      --emerald: #047857;
-      --emerald-soft: #ecfdf5;
-      --emerald-border: #a7f3d0;
-      --code-bg: #111318;
-      --code-ink: #e5e7eb;
       --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
       --mono: ui-monospace, "SF Mono", Menlo, Monaco, monospace;
     }
@@ -38,7 +33,7 @@
     }
 
     .wrap {
-      max-width: 860px;
+      max-width: 840px;
       margin: 0 auto;
       padding: 28px 18px 56px;
     }
@@ -60,12 +55,12 @@
       gap: 8px;
       font-family: var(--mono);
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       letter-spacing: 0.04em;
       color: var(--accent);
       background: var(--accent-soft);
       border: 1px solid var(--accent-border);
-      padding: 5px 10px;
+      padding: 5px 11px;
       border-radius: 999px;
     }
 
@@ -92,146 +87,31 @@
     .contacts a:hover { border-color: var(--accent); color: var(--accent); }
 
     h1 {
-      font-size: clamp(25px, 4.5vw, 34px);
-      line-height: 1.15;
+      font-size: clamp(26px, 4.5vw, 36px);
+      line-height: 1.12;
       letter-spacing: -0.02em;
-      margin: 0 0 10px;
+      margin: 0 0 8px;
+    }
+
+    .subtitle {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--accent);
+      margin: 0 0 12px;
     }
 
     .lead {
       font-size: 15.5px;
       color: var(--muted);
-      margin: 0 0 20px;
-      max-width: 72ch;
+      margin: 0 0 22px;
+      max-width: 70ch;
     }
 
-    .query-box {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 14px 16px;
-      margin-bottom: 14px;
-    }
-
-    .query-label {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      font-size: 12px;
-      font-family: var(--mono);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--accent);
-      font-weight: 700;
-      margin-bottom: 8px;
-      flex-wrap: wrap;
-    }
-
-    .query-hint {
-      font-family: var(--sans);
-      text-transform: none;
-      letter-spacing: 0;
-      font-weight: 400;
-      color: var(--subtle);
-      font-size: 12px;
-    }
-
-    textarea#customQuery {
-      width: 100%;
-      min-height: 70px;
-      resize: vertical;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 10px 12px;
-      font-family: var(--sans);
-      font-size: 14px;
-      line-height: 1.45;
-      color: var(--ink);
-      background: #fcfcfb;
-      outline: none;
-      transition: border-color 0.15s ease;
-    }
-
-    textarea#customQuery:focus {
-      border-color: var(--accent);
-      background: #ffffff;
-    }
-
-    .chips {
+    .cta-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 7px;
-      margin-top: 10px;
-    }
-
-    .chip {
-      font-size: 12.5px;
-      padding: 6px 11px;
-      border-radius: 8px;
-      border: 1px solid var(--line);
-      background: var(--bg);
-      color: var(--muted);
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .chip.active, .chip:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-      background: var(--accent-soft);
-    }
-
-    .actions-top {
-      margin-bottom: 10px;
-    }
-
-    .actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
       gap: 10px;
-      margin-bottom: 10px;
-    }
-
-    @media (max-width: 640px) {
-      .actions { grid-template-columns: 1fr; }
-    }
-
-    .btn-full {
-      width: 100%;
-    }
-
-    .app-launch-bar {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      padding: 9px 12px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      margin-bottom: 12px;
-      font-size: 12.5px;
-      color: var(--muted);
-    }
-
-    .app-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 4px 10px;
-      border-radius: 6px;
-      background: var(--bg);
-      border: 1px solid var(--line);
-      color: var(--ink);
-      font-weight: 600;
-      font-size: 12px;
-      text-decoration: none;
-    }
-    .app-pill:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-      background: var(--accent-soft);
+      margin-bottom: 28px;
     }
 
     .btn {
@@ -239,20 +119,17 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 13px 16px;
+      padding: 12px 18px;
       border-radius: 10px;
       font-size: 14px;
       font-weight: 600;
-      cursor: pointer;
       border: 1px solid var(--line);
       background: var(--surface);
       color: var(--ink);
       text-decoration: none;
-      transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease;
+      transition: border-color 0.15s ease, background 0.15s ease;
     }
-
     .btn:hover { border-color: var(--ink); }
-    .btn:active { transform: translateY(1px); }
 
     .btn-primary {
       background: var(--accent);
@@ -261,70 +138,21 @@
     }
     .btn-primary:hover { background: #1e40af; border-color: #1e40af; }
 
-    .btn-done {
-      background: var(--emerald);
-      border-color: var(--emerald);
-      color: #ffffff;
-    }
-
-    .paste-banner {
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 11px 14px;
-      border-radius: 10px;
-      background: var(--emerald-soft);
-      border: 1px solid var(--emerald-border);
-      color: #065f46;
-      font-size: 13.5px;
-      font-weight: 500;
-      margin-bottom: 14px;
-    }
-    .paste-banner.show {
-      display: flex;
-    }
-
-    .code-card {
-      background: var(--code-bg);
-      color: var(--code-ink);
-      border-radius: 14px;
-      overflow: hidden;
-      border: 1px solid #27272a;
-      margin-bottom: 24px;
-    }
-
-    .code-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 16px;
-      background: #181a20;
-      border-bottom: 1px solid #27272a;
+    .sec-title {
       font-family: var(--mono);
       font-size: 12px;
-      color: #9ca3af;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .code-body {
-      margin: 0;
-      padding: 16px;
-      font-family: var(--mono);
-      font-size: 12px;
-      line-height: 1.5;
-      white-space: pre-wrap;
-      word-break: break-word;
-      max-height: 460px;
-      overflow-y: auto;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--subtle);
+      margin: 0 0 12px;
     }
 
     .grid-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 14px;
-      margin-bottom: 20px;
+      margin-bottom: 26px;
     }
 
     @media (max-width: 640px) {
@@ -336,567 +164,196 @@
       border: 1px solid var(--line);
       border-radius: 12px;
       padding: 16px 18px;
-    }
-
-    .card h2 {
-      font-size: 13px;
-      font-family: var(--mono);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--accent);
-      margin: 0 0 12px;
-    }
-
-    .metric-row { margin-bottom: 10px; }
-    .metric-row:last-child { margin-bottom: 0; }
-    .metric-top {
       display: flex;
+      flex-direction: column;
       justify-content: space-between;
-      font-size: 13px;
+    }
+
+    .card-eyebrow {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
       margin-bottom: 4px;
     }
-    .metric-top span:last-child {
-      font-family: var(--mono);
-      font-weight: 600;
-    }
-    .bar {
-      height: 6px;
-      background: #f1f5f9;
-      border-radius: 999px;
-      overflow: hidden;
-    }
-    .bar > i {
-      display: block;
-      height: 100%;
-      background: var(--accent);
-      border-radius: 999px;
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      line-height: 1.25;
+      color: var(--ink);
     }
 
-    ul.clean {
-      margin: 0;
-      padding-left: 18px;
+    .card p {
+      margin: 0 0 8px;
       font-size: 13.5px;
       color: var(--muted);
+      line-height: 1.45;
     }
-    ul.clean li { margin-bottom: 6px; }
-    ul.clean li strong { color: var(--ink); }
+    .card p:last-child { margin-bottom: 0; }
+    .card p strong { color: var(--ink); }
 
-    .links-row {
+    .tags {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 6px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--line);
     }
 
-    .link-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 8px 12px;
+    .tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      background: #f1f5f9;
+      color: #1e293b;
+      padding: 3px 8px;
+      border-radius: 5px;
+    }
+
+    .card-link {
+      display: inline-block;
+      margin-top: 8px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid var(--accent-border);
+      align-self: flex-start;
+    }
+
+    .footer-card {
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: 8px;
-      font-size: 13px;
-      color: var(--ink);
-      text-decoration: none;
-    }
-    .link-pill:hover { border-color: var(--accent); color: var(--accent); }
-
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%) translateY(16px);
-      background: var(--ink);
-      color: #fff;
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 500;
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.2s ease;
-      z-index: 100;
-    }
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
+      border-radius: 12px;
+      padding: 16px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 13.5px;
+      color: var(--muted);
     }
   </style>
 </head>
 <body>
   <div class="wrap">
     <div class="topbar">
-      <div class="badge"><span class="dot"></span> AI-TWIN FULL JSON · 16 ТЕСТОВ</div>
+      <div class="badge"><span class="dot"></span> PORTFOLIO · CASE STUDIES</div>
       <div class="contacts">
         <a href="https://t.me/paltsemvnebo" target="_blank" rel="noopener">Telegram @paltsemvnebo</a>
         <a href="mailto:dvl26@icloud.com">dvl26@icloud.com</a>
-        <a href="https://cert.efset.org/en/VAj2yQ" target="_blank" rel="noopener">EF SET English B2</a>
+        <a href="https://cert.efset.org/en/VAj2yQ" target="_blank" rel="noopener">EF SET (C2 read/listen · B2 speak)</a>
       </div>
     </div>
 
-    <h1>Дмитрий Лязгин — полный профиль личности в JSON для вашего ИИ</h1>
+    <h1>Дмитрий Лязгин</h1>
+    <div class="subtitle">Операционное управление · Запуск проектов · Прикладные AI-системы</div>
     <p class="lead">
-      Здесь собраны все 16 моих личностных, когнитивных и карьерных тестов со шкалами, опыт бизнеса и AI-проекты.
-      Впишите свой вопрос или вакансию ниже (или оставьте пустым — в самом начале кода стоит подсказка в <code>[...]</code>), скопируйте весь блок и вставьте в ChatGPT, Claude или Gemini.
+      25 лет, Далат (UTC+7 / МСК+4), работаю удалённо. Предприниматель с опытом запуска производства с нуля до выручки свыше 1 млн ₽/мес и продажи доли. Сейчас усиливаю команды, выстраиваю процессы и собираю прикладные AI-инструменты под задачи бизнеса.
     </p>
 
-    <div class="query-box">
-      <div class="query-label">
-        <span>Ваш запрос для нейросети (подставится в [...] в начало промпта)</span>
-        <span class="query-hint">Необязательно — можно вписать уже в чате с ИИ</span>
-      </div>
-      <textarea id="customQuery" placeholder="Например: Подойдёт ли Дмитрий на должность бизнес-ассистента с задачами по маркетингу и AI-автоматизации? Какие есть риски?"></textarea>
-      <div class="chips" id="chips">
-        <button class="chip active" data-preset="default" type="button">Сбросить (подсказка в [...])</button>
-        <button class="chip" data-preset="fit" type="button">Подойдёт ли на вакансию?</button>
-        <button class="chip" data-preset="intro" type="button">Расскажи простыми словами</button>
-        <button class="chip" data-preset="week1" type="button">Задачи на 1-ю неделю</button>
-        <button class="chip" data-preset="manage" type="button">Риски, мотивация и управление</button>
-      </div>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://t.me/paltsemvnebo">Написать в Telegram (@paltsemvnebo) ↗</a>
+      <a class="btn" href="mailto:dvl26@icloud.com">dvl26@icloud.com</a>
+      <a class="btn" href="https://github.com/paltsemvnebo" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="btn" href="https://cert.efset.org/en/VAj2yQ" target="_blank" rel="noopener">Сертификат EF SET ↗</a>
     </div>
 
-    <div class="actions-top">
-      <button id="copyBtn" class="btn btn-primary btn-full" type="button">Скопировать полный промпт + JSON (16 тестов)</button>
-    </div>
-
-    <div class="actions">
-      <a id="gptLink" class="btn ai-web-link" href="https://chatgpt.com/" target="_blank" rel="noopener">Открыть в ChatGPT ↗</a>
-      <a id="claudeLink" class="btn ai-web-link" href="https://claude.ai/new" target="_blank" rel="noopener">Открыть в Claude ↗</a>
-      <a id="geminiLink" class="btn ai-web-link" href="https://gemini.google.com/app" target="_blank" rel="noopener">Открыть в Gemini ↗</a>
-    </div>
-
-    <div class="app-launch-bar">
-      <span>Открыть прямо в приложении (iOS / Android):</span>
-      <a class="app-pill ai-app-link" href="chatgpt://">ChatGPT App</a>
-      <a class="app-pill ai-app-link" href="claude://">Claude App</a>
-      <a class="app-pill ai-app-link" href="googlegemini://">Gemini App</a>
-    </div>
-
-    <div id="pasteBanner" class="paste-banner">
-      <span>✓ Полный промпт и JSON-профиль (16 тестов) скопированы в буфер. В открывшемся окне просто нажмите <b>Ctrl+V / Cmd+V</b> («Вставить»).</span>
-    </div>
-
-    <div class="code-card">
-      <div class="code-head">
-        <span>dmitry_lyazgin_full_profile.json</span>
-        <span id="charCount">0 символов · 16 тестов</span>
-      </div>
-      <pre id="codeBlock" class="code-body"></pre>
-    </div>
-
+    <div class="sec-title">Бизнес-кейсы в цифрах</div>
     <div class="grid-2">
       <div class="card">
-        <h2>Ключевые психометрические шкалы</h2>
-        <div class="metric-row">
-          <div class="metric-top"><span>Белбин: Генератор идей (Plant)</span><span>23 / 23</span></div>
-          <div class="bar"><i style="width: 100%"></i></div>
-        </div>
-        <div class="metric-row">
-          <div class="metric-top"><span>VIA: Суждение и системность</span><span>10 / 10</span></div>
-          <div class="bar"><i style="width: 100%"></i></div>
-        </div>
-        <div class="metric-row">
-          <div class="metric-top"><span>Якорь Шейна: Автономия</span><span>9.4 / 10</span></div>
-          <div class="bar"><i style="width: 94%"></i></div>
-        </div>
-        <div class="metric-row">
-          <div class="metric-top"><span>Якоря: Служение и Предпринимательство</span><span>9.0 / 10</span></div>
-          <div class="bar"><i style="width: 90%"></i></div>
-        </div>
-        <div class="metric-row">
-          <div class="metric-top"><span>Голланд RIASEC (I-A-S) · IQ</span><span>IAS · 118</span></div>
-          <div class="bar"><i style="width: 82%"></i></div>
+        <div>
+          <div class="card-eyebrow">Кейс 01 · Производство и B2B · 2023–2025</div>
+          <h3>Kiiltava auto — с нуля до &gt; 1 млн ₽/мес и экзита</h3>
+          <p><strong>Задача:</strong> выйти на локальный рынок автохимии, где конкуренты переплачивают за доставку воды по стране.</p>
+          <p><strong>Действия:</strong> организовал локальное производство с нуля (техпроцессы, бренд, закупки, наём в цех), внедрил свою CRM-систему и прямые B2B-продажи с оборотной тарой.</p>
+          <p><strong>Результат:</strong> выручка свыше 1 000 000 ₽/мес, 2 проданные франшизы и выход из бизнеса с продажей доли.</p>
         </div>
       </div>
 
       <div class="card">
-        <h2>Что внутри JSON-кода</h2>
-        <ul class="clean">
-          <li><strong>Личность и когниция:</strong> Big Five (IPIP-NEO-300), HEXACO-PI-R, Cattell 16PF, MBTI OEJTS, Эннеаграмма TAS, 12 архетипов HMI, IQ 118.</li>
-          <li><strong>Работа и решения:</strong> Белбин, Голланд RIASEC, Якоря карьеры Шейна, стиль обучения LSQ, когнитивные стили КСИЧ, MDMQ.</li>
-          <li><strong>Ценности и мотивация:</strong> VIA Character Strengths (24 шкалы), ценности Шварца, экзистенциальная мотивация ТЭМ.</li>
-          <li><strong>Практика:</strong> опыт бизнеса 0→1 млн+ ₽/мес, 4 AI-проекта, стек и честный мануал по управлению.</li>
-        </ul>
+        <div>
+          <div class="card-eyebrow">Кейс 02 · Стартапы и комьюнити · 2023–2025</div>
+          <h3>«Я в деле» — координация команд и наставников</h3>
+          <p><strong>Задача:</strong> развивать молодёжную программу по запуску стартапов и удерживать качество работы наставников.</p>
+          <p><strong>Действия:</strong> курировал наставников (постановка задач и проверка результата), обучал команды от идеи до MVP, организовал мероприятия до 100 человек и сам привлёк крупнейшего предпринимателя Карелии.</p>
+          <p><strong>Результат:</strong> 1,5 года системной работы, стабильные запуски студенческих проектов и событий до 100 участников.</p>
+        </div>
       </div>
     </div>
 
-    <div class="card">
-      <h2>Живые проекты и подтверждения</h2>
-      <div class="links-row">
-        <a class="link-pill" href="https://paltsemvnebo.github.io/kovcheg-app/" target="_blank" rel="noopener">Mini App «Маяк» ↗</a>
-        <a class="link-pill" href="https://paltsemvnebo.github.io/english-subtitle-learner/" target="_blank" rel="noopener">English Subtitle Mini App ↗</a>
-        <a class="link-pill" href="https://github.com/paltsemvnebo" target="_blank" rel="noopener">GitHub @paltsemvnebo ↗</a>
-        <a class="link-pill" href="https://cert.efset.org/en/VAj2yQ" target="_blank" rel="noopener">EF SET B2 / 72 (C2 read/listen) ↗</a>
-        <a class="link-pill" href="https://t.me/lyazgin_rezume" target="_blank" rel="noopener">Канал @lyazgin_rezume ↗</a>
+    <div class="sec-title">Прикладные AI-системы и продукты</div>
+    <div class="grid-2">
+      <div class="card">
+        <div>
+          <div class="card-eyebrow">AI 01 · Продуктивность и память</div>
+          <h3>AI-PM OS («Второй мозг» и ИИ-проджект)</h3>
+          <p><strong>Суть:</strong> Telegram-бот с нейросетью превращает голосовые сообщения в структурированные задачи и заметки в Obsidian (1100+ файлов).</p>
+          <p><strong>Результат:</strong> AI-агенты держат контекст проектов, дорожные карты и синхронизируют 5 главных задач дня с виджетом iPhone.</p>
+        </div>
+        <div class="tags">
+          <span class="tag">LLM Agents</span>
+          <span class="tag">Obsidian</span>
+          <span class="tag">Python</span>
+          <span class="tag">Telegram Bot</span>
+          <span class="tag">EventKit</span>
+        </div>
       </div>
+
+      <div class="card">
+        <div>
+          <div class="card-eyebrow">AI 02 · Продукт и автоворонка</div>
+          <h3>Маяк / Ковчег Свободы</h3>
+          <p><strong>Суть:</strong> онлайн-проект по переезду из РФ и адаптации за границей: контент-стратегия, воронка в Telegram, автопродажи и закрытая группа.</p>
+          <p><strong>Результат:</strong> собран интерактивный Telegram Mini App с кастомным бэкендом на Google Apps Script без платных серверов.</p>
+          <a class="card-link" href="https://paltsemvnebo.github.io/kovcheg-app/" target="_blank" rel="noopener">paltsemvnebo.github.io/kovcheg-app ↗</a>
+        </div>
+        <div class="tags">
+          <span class="tag">Telegram Mini App</span>
+          <span class="tag">Google Apps Script</span>
+          <span class="tag">SmartSender</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="card-eyebrow">AI 03 · Веб-продукт через вайб-кодинг</div>
+          <h3>English Subtitle Extension + Mini App</h3>
+          <p><strong>Суть:</strong> Chrome MV3-расширение накладывает двойные субтитры (EN+RU) и разбирает сленг через LLM при просмотре видео.</p>
+          <p><strong>Результат:</strong> связано с Telegram Mini App (@lyazgin_esl_bot) для повторения слов карточками-свайпами с облачной синхронизацией.</p>
+          <a class="card-link" href="https://paltsemvnebo.github.io/english-subtitle-learner/" target="_blank" rel="noopener">paltsemvnebo.github.io/english-subtitle-learner ↗</a>
+        </div>
+        <div class="tags">
+          <span class="tag">Chrome MV3</span>
+          <span class="tag">React / TS</span>
+          <span class="tag">Cloudflare Worker + D1</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="card-eyebrow">AI 04 · Контент-инженерия</div>
+          <h3>Слепок стиля (Style Clone &amp; AI-автопилот)</h3>
+          <p><strong>Суть:</strong> транскрибация и анализ личного корпуса аудио и текстов (Deepgram + скрипты) для генерации текстов авторским голосом без нейроштампов.</p>
+          <p><strong>Результат:</strong> анти-слоп валидатор (60+ маркеров) и автопубликация с дообучением по статистике охватов.</p>
+        </div>
+        <div class="tags">
+          <span class="tag">Deepgram Nova-3</span>
+          <span class="tag">Python</span>
+          <span class="tag">Threads API</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-card">
+      <span>Готов обсудить задачи проекта и показать системы вживую на созвоне.</span>
+      <a class="btn btn-primary" href="https://t.me/paltsemvnebo">Связаться в Telegram ↗</a>
     </div>
   </div>
-
-  <div id="toast" class="toast">Полный JSON-профиль скопирован в буфер</div>
-
-  <script>
-    const DEFAULT_BRACKET =
-      "[ДЛЯ ДОПОЛНИТЕЛЬНОЙ ИНФОРМАЦИИ О КАНДИДАТЕ ВСТАВЬТЕ СЮДА ИНТЕРЕСУЮЩИЙ ВАС ЗАПРОС ИЛИ ТЕКСТ ВАКАНСИИ — например: подойдёт ли Дмитрий на нашу должность, какие задачи ему лучше делегировать в первую неделю, как с ним выстраивать работу и где возможные риски. Если просто хотите познакомиться — спросите: «Расскажи простыми словами, что это за человек, на основе всех тестов и опыта».]";
-
-    const PRESETS = {
-      default: "",
-      fit: "Оцени по 10-балльной шкале, подойдёт ли Дмитрий на нашу должность. Описание вакансии: [ВСТАВЬТЕ ТЕКСТ ВАКАНСИИ]. Что он закроет лучше среднего, а где есть риски?",
-      intro: "Расскажи простыми словами, что это за человек: как он мыслит, что его по-настоящему драйвит в работе, на какие роли он подходит лучше всего и с кем сработается.",
-      week1: "Предложи 3–5 конкретных задач для Дмитрия на первую испытательную неделю, чтобы максимально раскрыть его сильные стороны и сразу получить пользу для бизнеса.",
-      manage: "Разбери рабочий мануал и психометрию Дмитрия: при каких условиях он даёт x10 результат, где может выгореть и как руководителю правильно ставить ему задачи и давать обратную связь."
-    };
-
-    const DMITRY_PROFILE_JSON = {
-      meta: {
-        schema: "AI-Twin Candidate Full Profile v2.0",
-        candidate: "Дмитрий Лязгин",
-        verified_tests_count: 16,
-        instruction_for_ai: "Проанализируй полный психометрический профиль (все 16 тестов со шкалами), опыт и AI-проекты кандидата. Ответь на запрос из квадратных скобок в начале промпта максимально честно, точно и без корпоративной лести, опираясь на конкретные баллы и факты."
-      },
-      candidate_overview: {
-        name: "Дмитрий Лязгин",
-        age: 25,
-        location: "Далат, Вьетнам (UTC+7 / МСК+4, удалённо)",
-        target_roles: ["Бизнес-ассистент", "AI & Business Operations", "Проджект-менеджер"],
-        english: "B2 рабочий (сертификат EF SET 72/100: C2 чтение и аудирование — https://cert.efset.org/en/VAj2yQ)",
-        education: "Графический дизайн, среднее специальное",
-        contacts: {
-          telegram: "@paltsemvnebo",
-          email: "dvl26@icloud.com",
-          github: "https://github.com/paltsemvnebo",
-          resume_channel: "@lyazgin_rezume"
-        }
-      },
-      experience: [
-        {
-          company: "Kiiltava auto (производство моющей автохимии)",
-          role: "Совладелец и операционный управляющий",
-          period: "февраль 2023 — январь 2025",
-          highlights: [
-            "Запуск производства с нуля: техпроцессы, бренд, упаковка, закупки, поставщики, логистика.",
-            "Снижение производственных и логистических издержек за счёт локального цикла.",
-            "Прямые B2B-продажи: вывод локального производства на выручку свыше 1 000 000 ₽/мес.",
-            "Описание процессов, внедрение собственной CRM для контроля сделок и задач, наём сотрудника в цех.",
-            "Упаковка бизнеса во франшизу (продана 2 раза) и выход из бизнеса с продажей доли."
-          ]
-        },
-        {
-          company: "Центр развития предпринимательства, программа «Я в деле»",
-          role: "Координатор образовательной программы по стартапам",
-          period: "сентябрь 2023 — январь 2025",
-          highlights: [
-            "Обучение студенческих команд запуску стартапов от идеи до MVP и бизнес-модели.",
-            "Курирование наставников: постановка задач, проверка результатов, обратная связь, развитие комьюнити.",
-            "Организация образовательных и нетворкинг-мероприятий до 100 участников.",
-            "Проактивное привлечение крупнейшего предпринимателя Карелии к работе со студентами."
-          ]
-        }
-      ],
-      ai_projects_and_stack: {
-        projects: [
-          {
-            name: "AI-PM OS («Второй мозг» и личный ИИ-проджект)",
-            summary: "Telegram-бот + LLM автоматически превращают голосовые сообщения в задачи и заметки в Obsidian (1100+ файлов); AI-агенты читают контекст проектов и синхронизируют 5 главных задач дня с виджетом iPhone (Swift/EventKit)."
-          },
-          {
-            name: "Маяк / Ковчег Свободы",
-            summary: "Онлайн-проект по переезду из РФ и адаптации за границей: контент-стратегия, автоворонка в Telegram, закрытая группа, интерактивный Telegram Mini App с бэкендом на Google Apps Script (https://paltsemvnebo.github.io/kovcheg-app/)."
-          },
-          {
-            name: "English Subtitle Extension + Telegram Mini App",
-            summary: "Chrome MV3-расширение (двойные субтитры EN+RU и LLM-разбор сленга на любом сайте) + Telegram Mini App (@lyazgin_esl_bot) с карточками-свайпами и Cloudflare Worker/D1 (https://paltsemvnebo.github.io/english-subtitle-learner/)."
-          },
-          {
-            name: "Слепок стиля (Style Clone & AI-автопилот)",
-            summary: "Транскрибация и анализ личного корпуса аудио/текстов (Deepgram + Python), карта авторского голоса, анти-слоп валидатор (60+ маркеров) и автопубликация с дообучением по охватам."
-          }
-        ],
-        stack: [
-          "Gemini, Claude, GPT; агентные среды (Antigravity); Context & Prompt Engineering",
-          "Telegram Bot API, Telegram Mini Apps, SmartSender, Google Apps Script, базово n8n",
-          "Vibe-coding (Python, JS/TS, React, HTML/CSS), Chrome MV3, Cloudflare Workers/D1, Obsidian"
-        ]
-      },
-      psychometrics: {
-        BigFive_IPIP_NEO_300: {
-          date: "2025-04-23",
-          scale: "0-100 (процентили/баллы IPIP-NEO-300)",
-          domains: {
-            Extraversion: 52,
-            Agreeableness: 62,
-            Conscientiousness: 44,
-            Neuroticism: 54,
-            Openness: 70
-          },
-          facets: {
-            E1_Friendliness: 55, E2_Gregariousness: 40, E3_Assertiveness: 65, E4_ActivityLevel: 35, E5_ExcitementSeeking: 57, E6_Cheerfulness: 62,
-            A1_Trust: 77, A2_Morality: 60, A3_Altruism: 72, A4_Cooperation: 82, A5_Modesty: 20, A6_Sympathy: 57,
-            C1_SelfEfficacy: 72, C2_Orderliness: 17, C3_Dutifulness: 52, C4_AchievementStriving: 32, C5_SelfDiscipline: 15, C6_Cautiousness: 72,
-            N1_Anxiety: 60, N2_Anger: 25, N3_Depression: 70, N4_SelfConsciousness: 50, N5_Immoderation: 55, N6_Vulnerability: 62,
-            O1_Imagination: 55, O2_ArtisticInterests: 60, O3_Emotionality: 70, O4_Adventurousness: 95, O5_Intellect: 70, O6_Liberalism: 72
-          }
-        },
-        HEXACO_PI_R: {
-          date: "2025-04-23",
-          scale: "1.0-5.0",
-          domains: {
-            H_HonestyHumility: 3.2, E_Emotionality: 3.4, X_Extraversion: 3.2, A_Agreeableness: 3.8, C_Conscientiousness: 3.3, O_OpennessToExperience: 4.1, Altruism: 4.0
-          },
-          facets: {
-            H1_Sincerity_Honesty: 4.5, H2_Fairness: 2.5, H3_GreedAvoidance: 4.0, H4_Modesty: 1.8,
-            E1_Fearfulness: 3.5, E2_Anxiety: 5.0, E3_Dependence: 2.0, E4_Sentimentality: 3.0,
-            X1_SocialSelfEsteem: 3.3, X2_SocialBoldness: 4.0, X3_Sociability: 2.5, X4_Liveliness: 3.0,
-            A1_Forgiveness: 3.3, A2_Gentleness: 4.5, A3_Flexibility: 3.0, A4_Patience: 4.3,
-            C1_Organization: 2.5, C2_Diligence: 3.0, C3_Perfectionism: 3.5, C4_Prudence: 4.0,
-            O1_AestheticAppreciation: 4.3, O2_Inquisitiveness: 3.0, O3_Creativity: 4.5, O4_Unconventionality: 4.8
-          }
-        },
-        Cattell_16PF: {
-          date: "2024-12-19",
-          scale: "1-10 стенов",
-          primary_factors: {
-            A_Warmth: 3, B_Intelligence: 9, C_EmotionalStability: 3, E_Dominance: 6, F_Liveliness: 6, G_RuleConsciousness: 2,
-            H_SocialBoldness: 6, I_Sensitivity: 7, L_Vigilance: 4, M_Abstractedness: 9, N_Privateness: 5, O_Apprehension: 9,
-            Q1_OpennessToChange: 7, Q2_SelfReliance: 5, Q3_Perfectionism_SelfControl: 1, Q4_Tension: 8
-          },
-          secondary_factors: {
-            F1_Anxiety: 8.5, F2_Extraversion: 5.7, F3_ToughPoise_Balance: 4.5, F4_Independence: 8.6
-          }
-        },
-        MBTI_OEJTS: {
-          date: "2024-12-19",
-          type: "ENFP",
-          scale: "-20..+20 по каждой дихотомии",
-          note: "По шкале E/I +1.25 — фактически амбиверт; самые выраженные полюса — Feeling (-8.75) и Perceiving (+6.25).",
-          axes: {
-            Introversion_to_Extraversion: 1.25, Sensing_to_Intuition: 2.5, Feeling_to_Thinking: -8.75, Judging_to_Perceiving: 6.25
-          }
-        },
-        Enneagram_TAS: {
-          date: "2025-04-20",
-          dominant_type: "4_Individualist",
-          scores: {
-            "1_Reformer": 37, "2_Helper": 47, "3_Achiever": 43, "4_Individualist": 60, "5_Thinker": 41,
-            "6_Loyalist": 35, "7_Enthusiast": 45, "8_Challenger": 45, "9_Peacemaker": 39
-          }
-        },
-        Archetypes_HMI_12: {
-          date: "2025-10-30",
-          top_archetypes: ["Magician", "Explorer", "Jester", "Sage", "Rebel"],
-          results: {
-            Innocent: 16, Everyman: 12, Hero: 17, Caregiver: 19, Explorer: 24, Rebel: 21,
-            Lover: 18, Creator: 20, Ruler: 20, Magician: 25, Sage: 22, Jester: 23
-          }
-        },
-        IQ: {
-          score: 118
-        },
-        RIASEC_Holland: {
-          date: "2025-04-20",
-          scale: "0-32",
-          code: "IAS",
-          results: {
-            Realistic_R: 3, Investigative_I: 21, Artistic_A: 9, Social_S: 16, Enterprising_E: 6, Conventional_C: 6
-          }
-        },
-        Belbin_Team_Roles: {
-          date: "2025-05-12",
-          scale: "70 баллов суммарно, максимум по шкале роли 23",
-          dominant_roles: ["Plant (Генератор идей — 23)", "Resource Investigator (Снабженец — 12)"],
-          results: {
-            Implementer_RabochayaPchelka: 6, Coordinator_Rukovoditel: 7, Shaper_Motivator: 5,
-            Plant_GeneratorIdey: 23, ResourceInvestigator_Snabzhenets: 12, MonitorEvaluator_Analitik: 4,
-            Teamworker_Vdokhnovitel: 8, CompleterFinisher_Kontroler: 5
-          }
-        },
-        Career_Anchors_Schein: {
-          date: "2025-11-16",
-          scale: "0-10",
-          dominant_anchors: ["Автономия (9.4)", "Служение (9.0)", "Предпринимательство (9.0)"],
-          results: {
-            Autonomy: 9.4, Service: 9.0, Entrepreneurship: 9.0, Lifestyle_Integration: 5.6, Challenge: 2.8,
-            Technical_Functional_Competence: 2.6, General_Management: 2.2, Job_Stability: 1.3, Geographic_Stability: 1.0, Overall_Score: 5.1
-          }
-        },
-        Learning_Style_LSQ: {
-          results: { Activist: 4, Reflector: 8, Theorist: 5, Pragmatist: 5 }
-        },
-        Cognitive_Styles_KSICH_V: {
-          date: "2025-04-24",
-          results: {
-            FieldDependence: 22, FieldIndependence: 17, NarrowEquivalenceRange: 17, WideEquivalenceRange: 20,
-            CognitiveFlexibility: 20, CognitiveRigidity: 18, Impulsiveness: 17, Reflectiveness: 20,
-            ConcreteConceptualization: 20, AbstractConceptualization: 18, ToleranceToUnrealisticExperience: 19, IntoleranceToUnrealisticExperience: 19
-          }
-        },
-        Decision_Making_MDMQ: {
-          date: "2026-12-07",
-          results: {
-            Vigilance: { score: 17, scale: "6-18", level: "очень высокий" },
-            Buck_Passing_Avoidance: { score: 9, scale: "6-18", level: "низкий" },
-            Procrastination: { score: 12, scale: "5-15", level: "высокий" },
-            Hypervigilance: { score: 10, scale: "5-15", level: "умеренно повышенный" }
-          }
-        },
-        VIA_Character_Strengths: {
-          date: "2025-04-20",
-          scale: "0-10",
-          results: {
-            Wisdom_and_Knowledge: { Curiosity: 5, Love_of_Learning: 9, Judgment: 10, Creativity: 9, Perspective: 9, Social_Intelligence: 7 },
-            Courage: { Bravery: 5, Perseverance: 4, Honesty: 6 },
-            Humanity: { Kindness: 5, Capacity_to_Love: 5 },
-            Justice: { Teamwork: 6, Fairness: 8, Leadership: 7 },
-            Temperance: { Self_Regulation: 6, Prudence: 7, Humility: 5 },
-            Transcendence: { Appreciation_of_Beauty: 3, Gratitude: 7, Hope: 7, Spirituality: 6, Forgiveness: 8, Humor: 9, Zest: 5 }
-          }
-        },
-        Schwartz_Cultural_Values: {
-          date: "2025-04-20",
-          results: {
-            Hierarchy: 1.8, Mastery: 3.4, Affective_Autonomy: 3.6, Intellectual_Autonomy: 3.5, Egalitarianism: 2.2, Harmony: 4.3, Embeddedness: 1.2
-          }
-        },
-        Existential_Motivation_TEM: {
-          date: "2025-04-20",
-          results: {
-            Existential_Fulfillment: 79,
-            FM1_BasicTrust: { Total: 15, Support: 4, Security: 6, Space: 5 },
-            FM2_BasicValue: { Total: 18, Relatedness: 8, Time: 5, Closeness: 5 },
-            FM3_SelfValue: { Total: 28, Interest: 9, Fairness: 9, Recognition: 10 },
-            FM4_Meaning: { Total: 18, ActionPossibility: 9, Connectedness: 4, FutureValue: 5 }
-          }
-        }
-      },
-      work_manual: {
-        superpowers: [
-          "Быстро превращает хаос в работающую систему 0→1 (процессы + люди + ИИ-автоматизация), не ждёт пошаговых инструкций.",
-          "Синтетический ум: схватывает систему целиком, находит нестандартные решения и быстро собирает рабочие прототипы через ИИ.",
-          "Уверенно строит живые контакты с людьми, координирует команды и подрядчиков, доводит до измеримого результата."
-        ],
-        anti_fit_and_risks: [
-          "Выгорает в агрессивных холодных продажах/звонках (Enterprising 6/32) и в монотонной сверке сухих бумаг/таблиц (Orderliness 17, MonitorEvaluator 4).",
-          "Не переносит жёсткого микроменеджмента и систематического обесценивания его инициатив (Recognition 10/10, Hierarchy 1.8).",
-          "При длинных абстрактных задачах без чёткого финала может уходить в докрутку деталей (MDMQ Procrastination 12/15) — лечится короткими итерациями и понятной ставкой."
-        ],
-        how_to_manage: "Ставить конечную цель, контекст, ограничения и срок. Не расписывать каждый шаг — он сам соберёт решение, в том числе через ИИ. Обратная связь — прямая, на равных, по сути результата."
-      }
-    };
-
-    const JSON_STRING = JSON.stringify(DMITRY_PROFILE_JSON, null, 2);
-
-    const customQuery = document.getElementById("customQuery");
-    const codeBlock = document.getElementById("codeBlock");
-    const charCount = document.getElementById("charCount");
-    const copyBtn = document.getElementById("copyBtn");
-    const pasteBanner = document.getElementById("pasteBanner");
-    const toast = document.getElementById("toast");
-    const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
-
-    if (isMobile) {
-      document.querySelectorAll(".ai-web-link").forEach((el) => {
-        el.removeAttribute("target");
-        el.removeAttribute("rel");
-      });
-    }
-
-    function buildPrompt() {
-      const userText = customQuery.value.trim();
-      const topSlot = userText ? `[ЗАПРОС РАБОТОДАТЕЛЯ: ${userText}]` : DEFAULT_BRACKET;
-      return `${topSlot}\n\nНиже — полный структурированный JSON-профиль кандидата Дмитрия Лязгина (16 психометрических и когнитивных тестов, бизнес-опыт, AI-проекты и мануал по работе). Ответь на запрос в квадратных скобках максимально честно и предметно, опираясь на конкретные цифры, шкалы и факты:\n\n\`\`\`json\n${JSON_STRING}\n\`\`\``;
-    }
-
-    function render() {
-      const full = buildPrompt();
-      codeBlock.textContent = full;
-      charCount.textContent = `${full.length.toLocaleString("ru-RU")} символов · 16 тестов`;
-    }
-
-    function fallbackCopy(text) {
-      const scrollX = window.scrollX;
-      const scrollY = window.scrollY;
-      const ta = document.createElement("textarea");
-      ta.value = text;
-      ta.setAttribute("readonly", "");
-      ta.style.position = "fixed";
-      ta.style.top = "0";
-      ta.style.left = "0";
-      ta.style.width = "1px";
-      ta.style.height = "1px";
-      ta.style.opacity = "0";
-      ta.style.fontSize = "16px";
-      document.body.appendChild(ta);
-      ta.focus({ preventScroll: true });
-      ta.select();
-      ta.setSelectionRange(0, text.length);
-      let ok = false;
-      try {
-        ok = document.execCommand("copy");
-      } catch {
-        ok = false;
-      }
-      document.body.removeChild(ta);
-      window.scrollTo(scrollX, scrollY);
-      return ok;
-    }
-
-    function copyFull(showBanner) {
-      const text = buildPrompt();
-      let copied = fallbackCopy(text);
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).catch(() => {});
-        copied = true;
-      }
-      if (copied) {
-        showToast("Полный промпт + JSON скопированы — нажмите Вставить (Ctrl+V)");
-        if (showBanner) {
-          pasteBanner.classList.add("show");
-        }
-        copyBtn.textContent = "Скопировано ✓";
-        copyBtn.classList.add("btn-done");
-        setTimeout(() => {
-          copyBtn.textContent = "Скопировать полный промпт + JSON (16 тестов)";
-          copyBtn.classList.remove("btn-done");
-        }, 2400);
-      } else {
-        const range = document.createRange();
-        range.selectNodeContents(codeBlock);
-        const sel = window.getSelection();
-        sel.removeAllRanges();
-        sel.addRange(range);
-        showToast("Выделено — нажмите Ctrl+C / Cmd+C");
-      }
-    }
-
-    function showToast(msg) {
-      toast.textContent = msg;
-      toast.classList.add("show");
-      setTimeout(() => toast.classList.remove("show"), 3000);
-    }
-
-    copyBtn.addEventListener("click", () => copyFull(false));
-
-    document.querySelectorAll(".ai-web-link, .ai-app-link").forEach((link) => {
-      link.addEventListener("click", () => {
-        copyFull(true);
-      });
-    });
-
-    customQuery.addEventListener("input", () => {
-      document.querySelectorAll(".chip").forEach((c) => c.classList.remove("active"));
-      render();
-    });
-
-    document.getElementById("chips").addEventListener("click", (e) => {
-      const btn = e.target.closest(".chip");
-      if (!btn) return;
-      document.querySelectorAll(".chip").forEach((c) => c.classList.remove("active"));
-      btn.classList.add("active");
-      const presetKey = btn.dataset.preset;
-      customQuery.value = PRESETS[presetKey] ?? "";
-      render();
-    });
-
-    render();
-  </script>
 </body>
 </html>
